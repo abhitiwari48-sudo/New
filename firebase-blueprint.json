@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Persisted trading terminal preferences, toggles, theme, and active pair/timeframe for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this preferences document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "loginId": {
+          "type": "string",
+          "description": "Optional non-PII terminal Login ID label.",
+          "maxLength": 64
+        },
+        "pair": {
+          "type": "string",
+          "description": "Last selected market symbol.",
+          "minLength": 3,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "timeframe": {
+          "type": "string",
+          "description": "Last selected chart timeframe.",
+          "enum": ["1m", "5m", "15m", "30m", "1h", "4h", "1d"]
+        },
+        "forexSubGroup": {
+          "type": "string",
+          "description": "Active market section filter tab.",
+          "enum": ["all", "Metal", "Forex", "Energy", "Crypto"]
+        },
+        "signalEngineMode": {
+          "type": "string",
+          "description": "Active signal engine mode (M1 AMB ZONA, AMB, or Ark Algo).",
+          "enum": ["ark", "amb_zona", "ambi"]
+        },
+        "arkAlgoOn": {
+          "type": "boolean",
+          "description": "Whether Ark Algo overlays are turned ON."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether signal/alert sound chimes are enabled."
+        },
+        "skinId": {
+          "type": "string",
+          "description": "Selected visual theme ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "fontId": {
+          "type": "string",
+          "description": "Selected font style ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "lotSize": {
+          "type": "number",
+          "description": "Preferred trading lot size (0.01 to 100)."
+        },
+        "cleanPriceMode": {
+          "type": "boolean",
+          "description": "Whether clean price action chart mode is enabled."
+        },
+        "lowerMode": {
+          "type": "string",
+          "description": "Lower indicator pane display mode.",
+          "enum": ["dual_pro", "lux_matrix", "hidden"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last preferences update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "pair",
+        "timeframe",
+        "forexSubGroup",
+        "signalEngineMode",
+        "arkAlgoOn",
+        "soundEnabled",
+        "skinId",
+        "fontId",
+        "lotSize",
+        "cleanPriceMode",
+        "lowerMode",
+        "updatedAt"
+      ]
+    },
+    "PriceAlertItem": {
+      "title": "PriceAlertItem",
+      "description": "Saved user price alert stored in a per-user subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this alert.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pair": {
+          "type": "string",
+          "description": "Market symbol for this price alert.",
+          "minLength": 3,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "targetPrice": {
+          "type": "number",
+          "description": "Positive target price level."
+        },
+        "condition": {
+          "type": "string",
+          "description": "Trigger condition direction.",
+          "enum": ["above", "below"]
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short alert note.",
+          "maxLength": 140
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this alert is actively monitored."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the alert was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the alert was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "pair",
+        "targetPrice",
+        "condition",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "UserPreferences" },
+      "description": "Per-user persisted terminal preferences and toggles (strictly owner-only)."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "PriceAlertItem" },
+      "description": "Per-user saved price alerts subcollection (strictly owner-only)."
+    }
+  }
+}

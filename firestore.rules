@@ -1,0 +1,173 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'pair',
+          'timeframe',
+          'forexSubGroup',
+          'signalEngineMode',
+          'arkAlgoOn',
+          'soundEnabled',
+          'skinId',
+          'fontId',
+          'lotSize',
+          'cleanPriceMode',
+          'lowerMode',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'loginId',
+          'pair',
+          'timeframe',
+          'forexSubGroup',
+          'signalEngineMode',
+          'arkAlgoOn',
+          'soundEnabled',
+          'skinId',
+          'fontId',
+          'lotSize',
+          'cleanPriceMode',
+          'lowerMode',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && (!('loginId' in data) || (data.loginId is string && data.loginId.size() <= 64))
+        && data.pair is string && data.pair.size() >= 3 && data.pair.size() <= 16 && data.pair.matches('^[A-Z0-9]+$')
+        && data.timeframe is string && data.timeframe in ['1m', '5m', '15m', '30m', '1h', '4h', '1d']
+        && data.forexSubGroup is string && data.forexSubGroup in ['all', 'Metal', 'Forex', 'Energy', 'Crypto']
+        && data.signalEngineMode is string && data.signalEngineMode in ['ark', 'amb_zona', 'ambi']
+        && data.arkAlgoOn is bool
+        && data.soundEnabled is bool
+        && data.skinId is string && data.skinId.size() >= 1 && data.skinId.size() <= 32 && data.skinId.matches('^[a-z0-9_]+$')
+        && data.fontId is string && data.fontId.size() >= 1 && data.fontId.size() <= 32 && data.fontId.matches('^[a-z0-9_]+$')
+        && data.lotSize is number && data.lotSize >= 0.01 && data.lotSize <= 100
+        && data.cleanPriceMode is bool
+        && data.lowerMode is string && data.lowerMode in ['dual_pro', 'lux_matrix', 'hidden']
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidPriceAlertItem(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'pair',
+          'targetPrice',
+          'condition',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'pair',
+          'targetPrice',
+          'condition',
+          'note',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.pair is string && data.pair.size() >= 3 && data.pair.size() <= 16 && data.pair.matches('^[A-Z0-9]+$')
+        && data.targetPrice is number && data.targetPrice > 0 && data.targetPrice < 100000000
+        && data.condition is string && data.condition in ['above', 'below']
+        && (!('note' in data) || (data.note is string && data.note.size() <= 140))
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // Per-user saved terminal preferences & toggles
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isOwner(userId) && isValidId(userId) && settingId == 'preferences';
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && settingId == 'preferences'
+        && isValidUserPreferences(incoming(), userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && settingId == 'preferences'
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'loginId',
+          'pair',
+          'timeframe',
+          'forexSubGroup',
+          'signalEngineMode',
+          'arkAlgoOn',
+          'soundEnabled',
+          'skinId',
+          'fontId',
+          'lotSize',
+          'cleanPriceMode',
+          'lowerMode',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId) && settingId == 'preferences';
+    }
+
+    // Per-user saved price alerts subcollection
+    match /users/{userId}/alerts/{alertId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(alertId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(alertId)
+        && isValidPriceAlertItem(incoming(), userId)
+        && incoming().createdAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(alertId)
+        && isValidPriceAlertItem(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'pair',
+          'targetPrice',
+          'condition',
+          'note',
+          'active',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(alertId);
+    }
+  }
+}

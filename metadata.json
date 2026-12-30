@@ -1,0 +1,8 @@
+{
+  "name": "Remix AurumXAU — XAUUSD Institutional Signal \u0026 LuxAlgo Terminal",
+  "description": "High-confluence XAUUSD spot gold trading terminal with calibrated core indicators, real-time backtest verification, and the complete LuxAlgo indicator suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

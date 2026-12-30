@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- Outer gold badge matching in-app ArkAlgoLogo (Royal Gold theme) -->
+  <rect x="0" y="0" width="48" height="48" rx="8" fill="#E5C158" />
+  <rect x="1.5" y="1.5" width="45" height="45" rx="6.5" stroke="#090C10" stroke-width="2" />
+
+  <!-- Centered 40x40 ArkAlgoLogo mark -->
+  <g transform="translate(4 4)">
+    <rect
+      x="2"
+      y="2"
+      width="36"
+      height="36"
+      rx="3"
+      fill="#0B0F14"
+      stroke="#090C10"
+      stroke-width="2.2"
+    />
+
+    <!-- Bold Geometric Apex 'A' -->
+    <path
+      d="M8 31L19.5 8.5L31 31"
+      stroke="#F8FAFC"
+      stroke-width="3.6"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+
+    <!-- Rising Bullish Trading Candlesticks inside the Ark Apex -->
+    <rect
+      x="14.5"
+      y="24"
+      width="3"
+      height="7"
+      fill="#16C784"
+      stroke="#090C10"
+      stroke-width="1"
+    />
+    <rect
+      x="19"
+      y="19.5"
+      width="3"
+      height="11.5"
+      fill="#D4AF37"
+      stroke="#090C10"
+      stroke-width="1"
+    />
+    <rect
+      x="23.5"
+      y="22.5"
+      width="3"
+      height="8.5"
+      fill="#E5C158"
+      stroke="#090C10"
+      stroke-width="1"
+    />
+
+    <!-- Gold Breakout Arrow Spark at Apex -->
+    <path
+      d="M27.5 11.5L33 6M33 6H27.8M33 6V11.2"
+      stroke="#D4AF37"
+      stroke-width="2.6"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+  </g>
+</svg>

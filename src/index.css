@@ -1,0 +1,1252 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* ==========================================================================
+     UI/UX PRO MAX — FINTECH OLED (Financial Dashboard Palette)
+     Deep OLED slate canvas, 1px structural hairlines & emerald profit indicators
+     ========================================================================== */
+  [data-skin="fintech_oled"] {
+    --skin-canvas: #020617;
+    --skin-header: rgba(9, 14, 28, 0.88);
+    --skin-panel: #0F172A;
+    --skin-elevated: #1E293B;
+    --skin-inset: #070D1D;
+    --skin-row-hover: #131F36;
+    --skin-row-selected: #172744;
+    --skin-border: #26354A;
+    --skin-border-strong: #3B4E6B;
+    --skin-divider-dashed: #1E293B;
+
+    --skin-accent: #22C55E;
+    --skin-accent-hover: #4ADE80;
+    --skin-accent-ink: #020617;
+    --skin-cta-bg: #22C55E;
+    --skin-cta-hover: #4ADE80;
+    --skin-cta-ink: #020617;
+    --skin-pop: #38BDF8;
+    --skin-pop-ink: #020617;
+    --skin-cyan: #38BDF8;
+    --skin-bull: #22C55E;
+    --skin-bear: #EF4444;
+
+    --skin-text: #F8FAFC;
+    --skin-text-soft: #CBD5E1;
+    --skin-muted: #94A3B8;
+    --skin-dim: #64748B;
+
+    --skin-pop-shadow: 0 2px 10px rgba(34, 197, 94, 0.16);
+    --skin-pop-shadow-sm: 0 1px 4px rgba(2, 6, 23, 0.45);
+    --skin-card-shadow: 0 1px 2px rgba(2, 6, 23, 0.5);
+    --skin-border-w: 1px;
+    --skin-radius: 8px;
+
+    --skin-banner-bg: #0B1222;
+    --skin-banner-text: #E2E8F0;
+    --skin-dot-color: rgba(148, 163, 184, 0.05);
+    --skin-mesh:
+      radial-gradient(900px circle at 12% -10%, rgba(34, 197, 94, 0.05), transparent 55%),
+      radial-gradient(760px circle at 92% -6%, rgba(56, 189, 248, 0.05), transparent 52%);
+  }
+
+  /* ==========================================================================
+     DEFAULT SKIN: DESI STREET NEO-BRUTALISM (Warm Cream / Chili Red / Haldi Gold)
+     Inspired by retro Indian street-poster typography, thick ink borders & hard offset shadows
+     ========================================================================== */
+  :root,
+  [data-skin="desi_brutal"] {
+    --skin-canvas: #FAF1DC;
+    --skin-header: #FAF1DC;
+    --skin-panel: #FFFBF2;
+    --skin-elevated: #FFF4DD;
+    --skin-inset: #F4E7C9;
+    --skin-row-hover: #F7EBCE;
+    --skin-row-selected: #FCE9B8;
+    --skin-border: #2D120B;
+    --skin-border-strong: #2D120B;
+    --skin-divider-dashed: #D4BEA0;
+
+    /* Primary Brand Gold CTA + Chili Red Readable Accent */
+    --skin-accent: #C8141E;
+    --skin-accent-hover: #A80E17;
+    --skin-accent-ink: #FFFDF7;
+    --skin-cta-bg: #E5B03B;
+    --skin-cta-hover: #F0BC46;
+    --skin-cta-ink: #2D120B;
+    --skin-pop: #C8141E;
+    --skin-pop-ink: #FFFDF7;
+    --skin-cyan: #1D5FD6;
+    --skin-bull: #0F8A4B;
+    --skin-bear: #C8141E;
+
+    --skin-text: #2D120B;
+    --skin-text-soft: #4F2C20;
+    --skin-muted: #6E4B3A;
+    --skin-dim: #8D6A58;
+
+    --skin-pop-shadow: 3px 3px 0px #2D120B;
+    --skin-pop-shadow-sm: 2px 2px 0px #2D120B;
+    --skin-card-shadow: 4px 4px 0px #2D120B;
+    --skin-border-w: 2px;
+    --skin-radius: 3px;
+
+    --skin-banner-bg: #C8141E;
+    --skin-banner-text: #FFFBF2;
+    --skin-dot-color: rgba(45, 18, 11, 0.11);
+    --skin-mesh: none;
+  }
+
+  [data-skin="royal_gold"] {
+    --skin-canvas: #090C10;
+    --skin-header: rgba(11, 15, 20, 0.95);
+    --skin-panel: #0D1218;
+    --skin-elevated: #141C26;
+    --skin-inset: #080B0F;
+    --skin-row-hover: #10161F;
+    --skin-row-selected: #16202E;
+    --skin-border: #1F2833;
+    --skin-border-strong: #334155;
+    --skin-divider-dashed: #24303F;
+
+    --skin-accent: #E5C158;
+    --skin-accent-hover: #F5D97E;
+    --skin-accent-ink: #090C10;
+    --skin-pop: #D4AF37;
+    --skin-pop-ink: #090C10;
+    --skin-cyan: #0EA5E9;
+    --skin-bull: #16C784;
+    --skin-bear: #EA3943;
+
+    --skin-text: #F8FAFC;
+    --skin-text-soft: #CBD5E1;
+    --skin-muted: #8B98A8;
+    --skin-dim: #64748B;
+
+    --skin-pop-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+    --skin-pop-shadow-sm: 0 1px 6px rgba(212, 175, 55, 0.18);
+    --skin-card-shadow: none;
+    --skin-border-w: 1px;
+    --skin-radius: 10px;
+
+    --skin-banner-bg: #141C26;
+    --skin-banner-text: #E5C158;
+    --skin-dot-color: rgba(229, 193, 88, 0.04);
+    --skin-mesh: none;
+  }
+
+  /* ==========================================================================
+     CLEAN POLISHED — PEARL MIST (Crisp Minimal Cool Light)
+     ========================================================================== */
+  [data-skin="pearl_mist"] {
+    --skin-canvas: #F2F4F8;
+    --skin-header: rgba(255, 255, 255, 0.94);
+    --skin-panel: #FFFFFF;
+    --skin-elevated: #F8FAFC;
+    --skin-inset: #EAEFF5;
+    --skin-row-hover: #F3F6FA;
+    --skin-row-selected: #E8EEF6;
+    --skin-border: #DCE1EA;
+    --skin-border-strong: #C2CBDA;
+    --skin-divider-dashed: #D5DCE6;
+
+    --skin-accent: #334155;
+    --skin-accent-hover: #1E293B;
+    --skin-accent-ink: #FFFFFF;
+    --skin-cta-bg: #334155;
+    --skin-cta-hover: #1E293B;
+    --skin-cta-ink: #FFFFFF;
+    --skin-pop: #0284C7;
+    --skin-pop-ink: #FFFFFF;
+    --skin-cyan: #0284C7;
+    --skin-bull: #059669;
+    --skin-bear: #DC2626;
+
+    --skin-text: #0F172A;
+    --skin-text-soft: #334155;
+    --skin-muted: #475569;
+    --skin-dim: #64748B;
+
+    --skin-pop-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    --skin-pop-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
+    --skin-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --skin-border-w: 1px;
+    --skin-radius: 8px;
+
+    --skin-banner-bg: #E8EDF4;
+    --skin-banner-text: #0F172A;
+    --skin-dot-color: rgba(15, 23, 42, 0.025);
+    --skin-mesh: none;
+  }
+
+  /* ==========================================================================
+     STRUCTURED LUXURY — IVORY ATELIER (Warm Alabaster & Burnished Bronze)
+     ========================================================================== */
+  [data-skin="ivory_atelier"] {
+    --skin-canvas: #F5F2EB;
+    --skin-header: rgba(255, 254, 252, 0.92);
+    --skin-panel: #FFFEFC;
+    --skin-elevated: #F4EFE6;
+    --skin-inset: #ECE6DA;
+    --skin-row-hover: #F5F0E7;
+    --skin-row-selected: #ECE3D3;
+    --skin-border: #D9D0C3;
+    --skin-border-strong: #BCAE9A;
+    --skin-divider-dashed: #D5CBBC;
+
+    --skin-accent: #9A6B2F;
+    --skin-accent-hover: #7F5623;
+    --skin-accent-ink: #FFFEFC;
+    --skin-cta-bg: #9A6B2F;
+    --skin-cta-hover: #7F5623;
+    --skin-cta-ink: #FFFEFC;
+    --skin-pop: #0F766E;
+    --skin-pop-ink: #FFFFFF;
+    --skin-cyan: #1E5B7A;
+    --skin-bull: #0F766E;
+    --skin-bear: #B42318;
+
+    --skin-text: #1C1917;
+    --skin-text-soft: #3D362F;
+    --skin-muted: #5C544B;
+    --skin-dim: #807569;
+
+    --skin-pop-shadow: 0 2px 10px rgba(154, 107, 47, 0.16);
+    --skin-pop-shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.08);
+    --skin-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 4px 14px rgba(28, 25, 23, 0.055);
+    --skin-border-w: 1px;
+    --skin-radius: 9px;
+
+    --skin-banner-bg: #1C1917;
+    --skin-banner-text: #E9D8B8;
+    --skin-dot-color: rgba(154, 107, 47, 0.05);
+    --skin-mesh:
+      radial-gradient(860px circle at 8% -10%, rgba(154, 107, 47, 0.055), transparent 55%),
+      radial-gradient(740px circle at 92% -4%, rgba(15, 118, 110, 0.035), transparent 50%);
+  }
+
+  /* ==========================================================================
+     BEHANCE EDITORIAL — BOKU SIGNAL (Stone White / Obsidian Ink / Vermilion)
+     Inspired by Boku payment network UX/UI (Behance #259072693)
+     ========================================================================== */
+  [data-skin="boku_editorial"] {
+    --skin-canvas: #F2F3F0;
+    --skin-header: rgba(255, 255, 255, 0.92);
+    --skin-panel: #FFFFFF;
+    --skin-elevated: #F7F7F5;
+    --skin-inset: #EAEBE7;
+    --skin-row-hover: #F5F5F2;
+    --skin-row-selected: #FFF1EB;
+    --skin-border: #E4E4DF;
+    --skin-border-strong: #CBCAC3;
+    --skin-divider-dashed: #DCDCD6;
+
+    --skin-accent: #111110;
+    --skin-accent-hover: #262624;
+    --skin-accent-ink: #FFFFFF;
+    --skin-cta-bg: #111110;
+    --skin-cta-hover: #262624;
+    --skin-cta-ink: #FFFFFF;
+    --skin-pop: #F04405;
+    --skin-pop-ink: #FFFFFF;
+    --skin-cyan: #507282;
+    --skin-bull: #0D9468;
+    --skin-bear: #D92D20;
+
+    --skin-text: #111110;
+    --skin-text-soft: #353431;
+    --skin-muted: #5F5C57;
+    --skin-dim: #8A8680;
+
+    --skin-pop-shadow: 0 4px 14px rgba(17, 17, 16, 0.14);
+    --skin-pop-shadow-sm: 0 2px 8px rgba(17, 17, 16, 0.08);
+    --skin-card-shadow: 0 1px 2px rgba(17, 17, 16, 0.04), 0 8px 24px rgba(17, 17, 16, 0.035);
+    --skin-border-w: 1px;
+    --skin-radius: 14px;
+
+    --skin-banner-bg: #111110;
+    --skin-banner-text: #FFFFFF;
+    --skin-dot-color: rgba(17, 17, 16, 0.03);
+    --skin-mesh:
+      radial-gradient(900px circle at 88% -14%, rgba(240, 68, 5, 0.055), transparent 52%),
+      radial-gradient(760px circle at 6% -10%, rgba(102, 134, 148, 0.045), transparent 50%);
+  }
+
+  /* ==========================================================================
+     UI/UX PRO MAX — 1. FINANCIAL DASHBOARD (Trust Navy #003366 & Profit Green)
+     ========================================================================== */
+  [data-skin="fin_dashboard"] {
+    --skin-canvas: #F3F4F6;
+    --skin-header: rgba(255, 255, 255, 0.94);
+    --skin-panel: #FFFFFF;
+    --skin-elevated: #EDF0F4;
+    --skin-inset: #E5E7EB;
+    --skin-row-hover: #F3F6FA;
+    --skin-row-selected: #E6EEF6;
+    --skin-border: #D1D5DB;
+    --skin-border-strong: #9CA3AF;
+    --skin-divider-dashed: #D1D5DB;
+
+    --skin-accent: #003366;
+    --skin-accent-hover: #004488;
+    --skin-accent-ink: #FFFFFF;
+    --skin-cta-bg: #003366;
+    --skin-cta-hover: #004488;
+    --skin-cta-ink: #FFFFFF;
+    --skin-pop: #16A34A;
+    --skin-pop-ink: #FFFFFF;
+    --skin-cyan: #0284C7;
+    --skin-bull: #22C55E;
+    --skin-bear: #EF4444;
+
+    --skin-text: #111827;
+    --skin-text-soft: #374151;
+    --skin-muted: #4B5563;
+    --skin-dim: #6B7280;
+
+    --skin-pop-shadow: 0 2px 8px rgba(0, 51, 102, 0.14);
+    --skin-pop-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --skin-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --skin-border-w: 1px;
+    --skin-radius: 7px;
+
+    --skin-banner-bg: #003366;
+    --skin-banner-text: #F9FAFB;
+    --skin-dot-color: rgba(0, 51, 102, 0.035);
+    --skin-mesh: radial-gradient(820px circle at 10% -10%, rgba(0, 51, 102, 0.045), transparent 55%);
+  }
+
+  /* ==========================================================================
+     UI/UX PRO MAX — 2. DATA-DENSE DASHBOARD (High-Density Neutral Grid)
+     ========================================================================== */
+  [data-skin="data_dense"] {
+    --skin-canvas: #F5F5F5;
+    --skin-header: rgba(255, 255, 255, 0.96);
+    --skin-panel: #FFFFFF;
+    --skin-elevated: #F0F0F0;
+    --skin-inset: #E8E8E8;
+    --skin-row-hover: #F3F4F6;
+    --skin-row-selected: #EBF2FF;
+    --skin-border: #D4D4D4;
+    --skin-border-strong: #A3A3A3;
+    --skin-divider-dashed: #D4D4D4;
+
+    --skin-accent: #2563EB;
+    --skin-accent-hover: #1D4ED8;
+    --skin-accent-ink: #FFFFFF;
+    --skin-cta-bg: #262626;
+    --skin-cta-hover: #404040;
+    --skin-cta-ink: #FFFFFF;
+    --skin-pop: #F59E0B;
+    --skin-pop-ink: #171717;
+    --skin-cyan: #0EA5E9;
+    --skin-bull: #22C55E;
+    --skin-bear: #EF4444;
+
+    --skin-text: #171717;
+    --skin-text-soft: #333333;
+    --skin-muted: #525252;
+    --skin-dim: #737373;
+
+    --skin-pop-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    --skin-pop-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --skin-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --skin-border-w: 1px;
+    --skin-radius: 5px;
+
+    --skin-banner-bg: #262626;
+    --skin-banner-text: #FAFAFA;
+    --skin-dot-color: rgba(51, 51, 51, 0.045);
+    --skin-mesh: none;
+  }
+
+  /* ==========================================================================
+     UI/UX PRO MAX — 3. REAL-TIME MONITORING (Live Ops & Pulse Signals)
+     ========================================================================== */
+  [data-skin="realtime_monitor"] {
+    --skin-canvas: #090F18;
+    --skin-header: rgba(11, 19, 30, 0.92);
+    --skin-panel: #0E1725;
+    --skin-elevated: #142236;
+    --skin-inset: #060B12;
+    --skin-row-hover: #132033;
+    --skin-row-selected: #172B45;
+    --skin-border: #1E2D42;
+    --skin-border-strong: #314A6B;
+    --skin-divider-dashed: #1A293D;
+
+    --skin-accent: #22C55E;
+    --skin-accent-hover: #4ADE80;
+    --skin-accent-ink: #03150A;
+    --skin-cta-bg: #22C55E;
+    --skin-cta-hover: #4ADE80;
+    --skin-cta-ink: #03150A;
+    --skin-pop: #FFA500;
+    --skin-pop-ink: #1A0F00;
+    --skin-cyan: #38BDF8;
+    --skin-bull: #22C55E;
+    --skin-bear: #DC2626;
+
+    --skin-text: #F0F6FC;
+    --skin-text-soft: #C6D6E8;
+    --skin-muted: #93A8C1;
+    --skin-dim: #607691;
+
+    --skin-pop-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+    --skin-pop-shadow-sm: 0 1px 6px rgba(56, 189, 248, 0.18);
+    --skin-card-shadow: 0 1px 0 rgba(56, 189, 248, 0.08) inset, 0 6px 20px rgba(0, 0, 0, 0.36);
+    --skin-border-w: 1px;
+    --skin-radius: 7px;
+
+    --skin-banner-bg: #0C1A15;
+    --skin-banner-text: #4ADE80;
+    --skin-dot-color: rgba(56, 189, 248, 0.055);
+    --skin-mesh:
+      radial-gradient(760px circle at 10% -8%, rgba(34, 197, 94, 0.075), transparent 55%),
+      radial-gradient(720px circle at 92% -4%, rgba(56, 189, 248, 0.07), transparent 52%);
+  }
+
+  /* ==========================================================================
+     UI/UX PRO MAX — 5. BITCOIN DEFI (Void #030304 / #F7931A / Gold #FFD600)
+     ========================================================================== */
+  [data-skin="bitcoin_defi"] {
+    --skin-canvas: #030304;
+    --skin-header: rgba(15, 17, 21, 0.85);
+    --skin-panel: #0F1115;
+    --skin-elevated: #171A21;
+    --skin-inset: #07080A;
+    --skin-row-hover: #161A22;
+    --skin-row-selected: rgba(247, 147, 26, 0.14);
+    --skin-border: rgba(148, 163, 184, 0.16);
+    --skin-border-strong: rgba(247, 147, 26, 0.48);
+    --skin-divider-dashed: rgba(148, 163, 184, 0.14);
+
+    --skin-accent: #F7931A;
+    --skin-accent-hover: #FFA73B;
+    --skin-accent-ink: #0B0802;
+    --skin-cta-bg: #F7931A;
+    --skin-cta-hover: #FFD600;
+    --skin-cta-ink: #0B0802;
+    --skin-pop: #FFD600;
+    --skin-pop-ink: #0B0802;
+    --skin-cyan: #38BDF8;
+    --skin-bull: #16C784;
+    --skin-bear: #EA580C;
+
+    --skin-text: #FFFFFF;
+    --skin-text-soft: #CBD5E1;
+    --skin-muted: #94A3B8;
+    --skin-dim: #64748B;
+
+    --skin-pop-shadow: 0 4px 18px rgba(247, 147, 26, 0.28);
+    --skin-pop-shadow-sm: 0 2px 10px rgba(247, 147, 26, 0.2);
+    --skin-card-shadow: 0 1px 0 rgba(255, 214, 0, 0.08) inset, 0 10px 28px rgba(0, 0, 0, 0.5);
+    --skin-border-w: 1px;
+    --skin-radius: 16px;
+
+    --skin-banner-bg: #151009;
+    --skin-banner-text: #FFD600;
+    --skin-dot-color: rgba(247, 147, 26, 0.05);
+    --skin-mesh:
+      radial-gradient(760px circle at 88% -8%, rgba(247, 147, 26, 0.13), transparent 55%),
+      radial-gradient(640px circle at 10% 95%, rgba(234, 88, 12, 0.09), transparent 54%);
+  }
+
+  /* ==========================================================================
+     INDEPENDENT FONT PRESETS (Select inside Features -> Theme & Layout)
+     ========================================================================== */
+  [data-font="fintech_clean"] {
+    --font-display: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :root,
+  [data-font="bricolage"] {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  [data-font="adventure"] {
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  [data-font="terminal"] {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  [data-font="classic"] {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body,
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--skin-canvas);
+    background-image: var(--skin-mesh);
+    color: var(--skin-text);
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--skin-pop) 28%, transparent);
+    color: var(--skin-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Top Chili-Red / Signature Announcement Ticker Bar */
+.brutal-ticker-bar {
+  background-color: var(--skin-banner-bg);
+  color: var(--skin-banner-text);
+  border-bottom: 2px solid var(--skin-border);
+}
+
+/* Brutalist / Neo-Pop Primary Gold CTA Button (like "₹70 SE SHURU" in reference) */
+.funky-btn-primary {
+  background-color: var(--skin-cta-bg, var(--skin-accent));
+  color: var(--skin-cta-ink, var(--skin-accent-ink));
+  border: 2px solid var(--skin-border);
+  box-shadow: var(--skin-pop-shadow);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.funky-btn-primary:hover {
+  background-color: var(--skin-cta-hover, var(--skin-accent-hover));
+  transform: translate(-1px, -1px);
+}
+
+.funky-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Brutalist Crimson Red Action CTA (like "MENU DEKHO" / "GARAM NASHTA" in reference) */
+.funky-btn-crimson {
+  background-color: var(--skin-pop);
+  color: var(--skin-pop-ink);
+  border: 2px solid var(--skin-border);
+  box-shadow: var(--skin-pop-shadow);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.funky-btn-crimson:hover {
+  filter: brightness(1.07);
+  transform: translate(-1px, -1px);
+}
+
+.funky-btn-crimson:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Brutalist Ivory / Elevated Secondary Control (like "PANI PURI" / square icon button in reference) */
+.funky-btn-secondary {
+  background-color: var(--skin-panel);
+  color: var(--skin-text);
+  border: 2px solid var(--skin-border);
+  box-shadow: var(--skin-pop-shadow-sm);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.funky-btn-secondary:hover {
+  background-color: var(--skin-elevated);
+  transform: translate(-1px, -1px);
+}
+
+.funky-btn-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+/* Brutalist Panel Card Modifier (Desi Street only) */
+[data-skin="desi_brutal"] .brutal-card,
+[data-skin="desi_brutal"] section.rounded-xl,
+[data-skin="desi_brutal"] div.rounded-xl.border {
+  border-width: 2px;
+  border-color: var(--skin-border);
+  border-radius: 3px;
+  box-shadow: var(--skin-card-shadow);
+}
+
+.funky-accent-bar {
+  background: linear-gradient(90deg, var(--skin-pop) 0%, var(--skin-accent) 60%, var(--skin-cyan) 100%);
+}
+
+.funky-surface-grid {
+  background-color: var(--skin-canvas);
+  background-image:
+    radial-gradient(var(--skin-dot-color) 1.5px, transparent 1.5px),
+    var(--skin-mesh);
+  background-size: 20px 20px, 100% 100%;
+}
+
+/* Dashed street-poster divider */
+.brutal-dashed-divider {
+  border-bottom: 2px dashed var(--skin-divider-dashed);
+}
+
+/* ==========================================================================
+   UI/UX PRO MAX APP-WIDE POLISH LAYER
+   Transforms EVERY screen, modal, drawer, sidebar, login, table & control
+   across all 8 Pro Max schemes + Royal Gold (Desi Street stays retro poster)
+   ========================================================================== */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) body {
+  letter-spacing: 0.004em;
+}
+
+/* Crisp glass sticky header */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) header {
+  border-bottom-width: 1px !important;
+  border-bottom-color: var(--skin-border) !important;
+  transform: translateZ(0);
+}
+
+/* Convert all chunky 2px brutalist borders across the entire app to crisp 1px hairlines */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) :is(.border-2, .brutal-ticker-bar) {
+  border-width: 1px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) :is(.border-b-2, .brutal-dashed-divider) {
+  border-bottom-width: 1px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .border-t-2 {
+  border-top-width: 1px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .border-l-2 {
+  border-left-width: 1px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .border-r-2 {
+  border-right-width: 1px;
+}
+
+/* Convert comic dashed poster dividers to clean solid institutional hairlines app-wide */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) :is(.border-dashed, .brutal-dashed-divider) {
+  border-style: solid;
+  border-color: var(--skin-border);
+}
+
+/* Smooth square brutalist corners (2px/3px/4px) into clean modern 6px-10px fintech radii */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .rounded-\[2px\] {
+  border-radius: 5px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .rounded-\[3px\] {
+  border-radius: 7px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .rounded-\[4px\] {
+  border-radius: 10px;
+}
+
+/* Remove hard comic offset shadows across every button, modal, drawer, and badge */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) [class*="shadow-[var(--skin-pop-shadow"],
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) [class*="shadow-[1px_1px_0"],
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) [class*="shadow-[2px_2px_0"] {
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.14);
+}
+
+/* Refined interactive button styling across the entire app */
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-primary {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--skin-cta-bg, var(--skin-accent)) 65%, transparent);
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.16);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-primary:hover {
+  transform: none;
+  filter: brightness(1.06);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-crimson {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--skin-pop) 55%, transparent);
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.16);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-crimson:hover {
+  transform: none;
+  filter: brightness(1.08);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-secondary {
+  border-width: 1px;
+  border-color: var(--skin-border);
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-btn-secondary:hover {
+  transform: none;
+  border-color: var(--skin-border-strong);
+  background-color: var(--skin-elevated);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .brutal-card {
+  border-width: 1px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.22) !important;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) .funky-surface-grid {
+  background-image: var(--skin-mesh);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) table tbody tr:hover {
+  background-color: var(--skin-row-hover);
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) :is(input, select, textarea) {
+  border-width: 1px;
+  border-radius: 7px;
+}
+
+:is(
+  [data-skin="fin_dashboard"],
+  [data-skin="data_dense"],
+  [data-skin="realtime_monitor"],
+  [data-skin="bitcoin_defi"],
+  [data-skin="boku_editorial"],
+  [data-skin="ivory_atelier"],
+  [data-skin="pearl_mist"],
+  [data-skin="fintech_oled"],
+  [data-skin="royal_gold"]) ::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   STRUCTURED LUXURY FINISH — Ivory Atelier Architectural Grid & Layered Depth
+   ========================================================================== */
+[data-skin="ivory_atelier"] .funky-surface-grid {
+  background-image:
+    linear-gradient(to right, var(--skin-dot-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--skin-dot-color) 1px, transparent 1px),
+    var(--skin-mesh);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+[data-skin="ivory_atelier"] header {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--skin-accent) 18%, transparent), 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+[data-skin="ivory_atelier"] :is(.brutal-card, section.rounded-xl, div.rounded-xl.border) {
+  box-shadow: var(--skin-card-shadow);
+  border-color: var(--skin-border);
+}
+
+[data-skin="ivory_atelier"] .funky-btn-primary {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, var(--skin-pop-shadow-sm);
+}
+
+[data-skin="ivory_atelier"] .funky-btn-secondary {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--skin-text) 6%, transparent) inset;
+}
+
+/* ==========================================================================
+   BOKU SIGNAL EDITORIAL FINISH — Airy Cards, Crisp Hairlines & Pill Actions
+   Matches the soft stone-white, obsidian black & vermilion dot aesthetic
+   ========================================================================== */
+[data-skin="boku_editorial"] header {
+  box-shadow: 0 1px 0 #E4E4DF, 0 8px 24px rgba(17, 17, 16, 0.03);
+}
+
+[data-skin="boku_editorial"] :is(.brutal-card, section.rounded-xl, div.rounded-xl.border) {
+  border-radius: 14px !important;
+  border-color: #E4E4DF;
+  box-shadow: 0 1px 2px rgba(17, 17, 16, 0.04), 0 8px 24px rgba(17, 17, 16, 0.035);
+}
+
+[data-skin="boku_editorial"] .funky-btn-primary {
+  border-radius: 9999px;
+  border-color: #111110;
+  box-shadow: 0 2px 10px rgba(17, 17, 16, 0.14);
+}
+
+[data-skin="boku_editorial"] .funky-btn-crimson {
+  border-radius: 9999px;
+  border-color: #F04405;
+  box-shadow: 0 3px 12px rgba(240, 68, 5, 0.24);
+}
+
+[data-skin="boku_editorial"] .funky-btn-secondary {
+  border-radius: 9999px;
+  border-color: #E4E4DF;
+  background-color: #FFFFFF;
+}
+
+[data-skin="boku_editorial"] .brutal-ticker-bar {
+  border-bottom-color: rgba(240, 68, 5, 0.35);
+}
+
+[data-skin="boku_editorial"] .funky-accent-bar {
+  background: linear-gradient(90deg, #F04405 0%, #FB620F 55%, #111110 100%);
+}
+
+/* ==========================================================================
+   BESPOKE FINISHES — Bitcoin DeFi, Data-Dense & Real-Time Monitor
+   ========================================================================== */
+[data-skin="bitcoin_defi"] .funky-btn-primary {
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, #F7931A 0%, #FFD600 100%);
+  border-color: rgba(255, 214, 0, 0.65);
+  box-shadow: 0 4px 18px rgba(247, 147, 26, 0.34);
+}
+
+[data-skin="bitcoin_defi"] .funky-accent-bar {
+  background: linear-gradient(90deg, #EA580C 0%, #F7931A 50%, #FFD600 100%);
+}
+
+[data-skin="data_dense"] :is(.brutal-card, section.rounded-xl, div.rounded-xl.border, .funky-btn-primary, .funky-btn-secondary) {
+  border-radius: 5px !important;
+}
+
+[data-skin="realtime_monitor"] .funky-surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    var(--skin-mesh);
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+}
+
+/* Marquee animation for the top strip */
+@keyframes arkTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ark-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: arkTicker 28s linear infinite;
+}
+
+.animate-ark-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Skin-aware scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--skin-inset);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--skin-border-strong);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--skin-pop);
+}
+
+/* ==========================================================================
+   MULTI-DEVICE RESPONSIVENESS & 120HZ PERFORMANCE LAYER
+   Safe-area insets, GPU-composited scrolling, refresh profiles & density modes
+   ========================================================================== */
+.safe-px {
+  padding-left: max(0.625rem, env(safe-area-inset-left));
+  padding-right: max(0.625rem, env(safe-area-inset-right));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+header {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+canvas {
+  image-rendering: auto;
+}
+
+/* Smooth momentum scrolling for horizontal strips across iOS / Android */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+/* GPU-only snappy 3-dot popover animation (zero layout/blur overhead) */
+@keyframes arkMenuPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ark-menu-pop {
+  transform-origin: top right;
+  will-change: transform, opacity;
+  animation: arkMenuPop 95ms cubic-bezier(0.16, 1, 0.3, 1);
+  contain: layout style;
+}
+
+/* Global GPU-smooth defaults: never stall mobile/desktop GPUs with expensive blurs */
+header,
+.backdrop-blur-md,
+.backdrop-blur-sm,
+.backdrop-blur-xs,
+[class*="backdrop-blur-"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Offscreen table/card scroll performance */
+section[aria-label="Daily Signal Record"],
+.ark-defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 540px;
+}
+
+/* 120Hz Ultra mode: snappiest GPU transitions & canvas layer promotion */
+html[data-perf="120"] canvas {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+html[data-perf="120"] .funky-btn-primary,
+html[data-perf="120"] .funky-btn-crimson,
+html[data-perf="120"] .funky-btn-secondary,
+html[data-perf="120"] button {
+  transition-property: transform, opacity, background-color, border-color, color !important;
+  transition-duration: 75ms !important;
+}
+
+/* 90Hz Smooth mode: balanced motion timing */
+html[data-perf="90"] button {
+  transition-duration: 110ms !important;
+}
+
+/* 60Hz Eco mode: minimal transitions on budget phones */
+html[data-perf="60"] button {
+  transition-duration: 90ms !important;
+}
+
+/* Responsive Adaptive Density Modes */
+html[data-density="compact"] header > div:first-child {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+html[data-density="compact"] .density-pad {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+html[data-density="comfortable"] button {
+  min-height: 36px;
+}
+
+/* Better touch hit spacing on small phones (320px–420px) */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
